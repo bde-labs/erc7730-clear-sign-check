@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")"
+python3 -B -m unittest discover -s tests -v
+python3 -B -m erc7730_clear_sign_check.cli samples/valid_contract.json
+python3 -B -m erc7730_clear_sign_check.cli samples/valid_eip712.json
+python3 -B -m erc7730_clear_sign_check.cli samples/valid_with_include.json --include-dir samples
+for sample in samples/failing_legacy_and_paths.json samples/failing_intent_and_params.json; do
+    status=0
+    python3 -B -m erc7730_clear_sign_check.cli "$sample" || status=$?
+    [[ $status -eq 1 ]]
+done
