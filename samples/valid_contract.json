@@ -1,0 +1,83 @@
+{
+  "$schema": "erc7730-v2.schema.json",
+  "context": {
+    "contract": {
+      "deployments": [
+        {
+          "chainId": 1,
+          "address": "0x1111111111111111111111111111111111111111"
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "constants": {
+      "token": "0x1111111111111111111111111111111111111111",
+      "threshold": 2
+    },
+    "enums": {
+      "mode": {
+        "1": "Fixed"
+      }
+    },
+    "maps": {
+      "tokens": {
+        "values": {
+          "1": "0x1111111111111111111111111111111111111111"
+        }
+      }
+    }
+  },
+  "display": {
+    "formats": {
+      "repay(address recipient,uint256 amount,uint256 rateMode,bytes32 shieldedNote)": {
+        "intent": "Review",
+        "fields": [
+          {
+            "path": "recipient",
+            "label": "recipient",
+            "format": "addressName"
+          },
+          {
+            "path": "amount",
+            "$ref": "$.display.definitions.amount",
+            "params": {
+              "threshold": "$.metadata.constants.threshold"
+            }
+          },
+          {
+            "path": "rateMode",
+            "label": "rateMode",
+            "format": "enum",
+            "params": {
+              "$ref": "$.metadata.enums.mode"
+            }
+          },
+          {
+            "path": "shieldedNote",
+            "label": "shieldedNote",
+            "format": "raw",
+            "encryption": {
+              "scheme": "fhevm",
+              "plaintextType": "uint64"
+            }
+          }
+        ],
+        "interpolatedIntent": "Repay {amount} to {recipient} {{rate}}"
+      }
+    },
+    "definitions": {
+      "amount": {
+        "label": "Amount",
+        "format": "tokenAmount",
+        "params": {
+          "token": {
+            "map": "$.metadata.maps.tokens",
+            "keyPath": "recipient"
+          },
+          "threshold": 1
+        }
+      }
+    }
+  }
+}
