@@ -1,0 +1,33 @@
+[project]
+name = "erc7730-clear-sign-check"
+version = "0.1.0"
+description = "Offline ERC-7730 clear-signing descriptor validator and blind-signing coverage auditor."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+dependencies = []
+keywords = ["erc-7730", "clear-signing", "ethereum", "eip-712", "calldata", "keccak256", "validator", "security"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Security",
+  "Topic :: Security :: Cryptography",
+]
+
+[project.scripts]
+erc7730-clear-sign-check = "erc7730_clear_sign_check.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/bde-labs/erc7730-clear-sign-check"
+Repository = "https://github.com/bde-labs/erc7730-clear-sign-check"
+Issues = "https://github.com/bde-labs/erc7730-clear-sign-check/issues"
+
+[tool.setuptools.packages.find]
+include = ["erc7730_clear_sign_check*"]

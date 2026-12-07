@@ -1,0 +1,36 @@
+{
+  "$schema": "erc7730-v2.schema.json",
+  "context": {
+    "contract": {
+      "deployments": [
+        {
+          "chainId": 1,
+          "address": "0x1111111111111111111111111111111111111111"
+        }
+      ]
+    }
+  },
+  "metadata": {},
+  "display": {
+    "formats": {
+      "approve(address spender,uint256 value)": {
+        "intent": "Review",
+        "fields": [
+          {
+            "path": "spender",
+            "label": "spender",
+            "format": "raw"
+          },
+          {
+            "path": "value",
+            "label": "value",
+            "format": "amount",
+            "params": {
+              "threshold": 1
+            }
+          }
+        ]
+      }
+    }
+  }
+}
