@@ -1,0 +1,63 @@
+{
+  "$schema": "erc7730-v2.1.0.schema.json",
+  "context": {
+    "eip712": {
+      "domain": {
+        "chainId": 1,
+        "verifyingContract": "0x1111111111111111111111111111111111111111"
+      },
+      "deployments": [
+        {
+          "chainId": 1,
+          "address": "0x1111111111111111111111111111111111111111"
+        }
+      ]
+    }
+  },
+  "metadata": {},
+  "display": {
+    "formats": {
+      "PermitBatch(PermitDetails[] details,address spender,uint256 sigDeadline)PermitDetails(address token,uint160 amount,uint48 expiration,uint48 nonce)": {
+        "intent": "Review",
+        "fields": [
+          {
+            "path": "details.[]",
+            "label": "Details",
+            "iteration": "bundled",
+            "fields": [
+              {
+                "path": "token",
+                "visible": "never"
+              },
+              {
+                "path": "amount",
+                "label": "amount",
+                "format": "raw"
+              },
+              {
+                "path": "expiration",
+                "label": "expiration",
+                "format": "raw"
+              },
+              {
+                "path": "nonce",
+                "visible": "never"
+              }
+            ]
+          },
+          {
+            "path": "spender",
+            "label": "spender",
+            "format": "raw"
+          },
+          {
+            "path": "sigDeadline",
+            "label": "sigDeadline",
+            "format": "raw"
+          }
+        ],
+        "interpolatedIntent": "Permit {spender}"
+      }
+    }
+  }
+}
