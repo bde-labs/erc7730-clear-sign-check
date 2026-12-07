@@ -1,0 +1,50 @@
+{
+  "$schema": "erc7730-v2.schema.json",
+  "context": {
+    "contract": {
+      "deployments": [
+        {
+          "chainId": 1,
+          "address": "0x1111111111111111111111111111111111111111"
+        }
+      ]
+    }
+  },
+  "metadata": {},
+  "display": {
+    "formats": {
+      "swap(address tokenIn,uint256 amountIn,uint256 deadline,uint256 feeBps)": {
+        "fields": [
+          {
+            "path": "tokenIn",
+            "label": "tokenIn",
+            "format": "raw",
+            "$ref": "$.display.definitions.missingDef"
+          },
+          {
+            "path": "amountIn",
+            "label": "amountIn",
+            "format": "tokenAmount",
+            "params": {
+              "token": "0x1111111111111111111111111111111111111111",
+              "tokenPath": "tokenIn"
+            }
+          },
+          {
+            "path": "deadline",
+            "label": "deadline",
+            "format": "date",
+            "params": {
+              "encoding": "unix"
+            }
+          },
+          {
+            "path": "feeBps",
+            "visible": "never"
+          }
+        ],
+        "interpolatedIntent": "Swap {missingField} {feeBps}"
+      }
+    }
+  }
+}

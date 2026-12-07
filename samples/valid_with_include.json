@@ -1,0 +1,18 @@
+{
+  "$schema": "erc7730-v2.schema.json",
+  "includes": "./include_base_erc20.json",
+  "display": {
+    "formats": {
+      "approve(address spender,uint256 value)": {
+        "fields": [
+          {
+            "path": "value",
+            "params": {
+              "threshold": 2
+            }
+          }
+        ]
+      }
+    }
+  }
+}
